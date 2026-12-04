@@ -12,8 +12,8 @@
 
 | 文件 | 用法 |
 |---|---|
-| `img2richtext-v2.0-Setup.exe` | 安装包。双击安装，带开始菜单快捷方式和卸载程序，不需要管理员权限 |
-| `img2richtext-v2.0-portable.zip` | 免安装版。解压后双击 `点击启动转换器.exe` |
+| `img2richtext-v2.0.1-Setup.exe` | 安装包。双击安装，带开始菜单快捷方式和卸载程序，不需要管理员权限 |
+| `img2richtext-v2.0.1-portable.zip` | 免安装版。解压后双击 `点击启动转换器.exe` |
 
 需要 64 位 Windows 10 或 11。程序没有代码签名，第一次打开时 Windows 可能弹出「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」。
 
@@ -59,6 +59,10 @@ python img2richtext_gui.py
 ```
 
 重新打包：先运行 `构建/打包.ps1` 生成程序，再用 [Inno Setup 6](https://jrsoftware.org/isinfo.php) 编译 `构建/安装程序.iss` 生成安装包。
+
+## 许可证
+
+本项目用 [MIT 许可证](LICENSE)：可以自由使用、修改和再发布，保留版权声明即可。
 
 ## 第三方组件
 
