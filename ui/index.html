@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="indigo" data-w="std" data-h="tall">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>富文本转换器</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand" title="富文本转换器"><div class="brand-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>富文本转换器</span></div>
+    <div class="workspace-card">
+      <div class="workspace-avatar" data-icon="grid"></div>
+      <div><strong>像素图工作台</strong><small id="ver-line">图片转富文本</small></div>
+    </div>
+    <div class="side-label">模式</div>
+    <nav class="nav" id="nav-mode">
+      <button data-mode="general" title="通用图片"><i data-icon="image"></i><span>通用图片</span></button>
+      <button data-mode="hint" title="hint图标"><i data-icon="target"></i><span>hint图标</span></button>
+    </nav>
+    <div class="side-label">工具</div>
+    <nav class="nav">
+      <button id="nav-folder" title="打开输出目录"><i data-icon="folder"></i><span>输出目录</span></button>
+      <button id="nav-help" title="使用说明"><i data-icon="info"></i><span>使用说明</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-note"><b><i data-icon="shield"></i>只在本机转换</b>图片不上传、不联网，参数自动记在程序旁边的配置文件里。</div>
+      <div class="side-foot"><div><strong>富文本转换器</strong><span id="ver-foot"></span></div><button class="icon-btn" id="btn-display-side" title="显示设置"><i data-icon="sliders"></i></button></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb"><i data-icon="home"></i><span>富文本转换器</span><span>/</span><span class="current" id="crumb"></span></div>
+      <div class="topbar-right">
+        <div class="env"><span class="dot"></span>本机运行</div>
+        <span class="separator"></span>
+        <div class="zoomer" title="界面缩放（Ctrl + 滚轮，Ctrl + 0 还原）">
+          <button id="zoom-out" title="缩小"><i data-icon="minus"></i></button>
+          <button class="zoom-value" id="zoom-value" title="显示设置">100%</button>
+          <button id="zoom-in" title="放大"><i data-icon="plus"></i></button>
+        </div>
+        <button class="icon-btn" id="btn-display" title="显示设置：缩放、窗口大小、主题"><i data-icon="monitor"></i></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-head">
+        <div><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><p id="subtitle"></p></div>
+        <div class="head-actions">
+          <button class="btn ghost" id="btn-add-folder"><i data-icon="folder"></i>添加文件夹</button>
+          <button class="btn" id="btn-add"><i data-icon="plus"></i>添加图片</button>
+          <button class="btn dark" id="btn-all"><i data-icon="layers"></i><span>全部转换</span></button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-head"><span>图片</span><span class="stat-icon" data-icon="image"></span></div><div class="stat-value" id="st-images">0</div><div class="stat-foot" id="st-images-foot">还没有图片</div></div>
+        <div class="stat"><div class="stat-head"><span>网格</span><span class="stat-icon" data-icon="grid"></span></div><div class="stat-value" id="st-grid">—</div><div class="stat-foot" id="st-grid-foot">选一张图片看结果</div></div>
+        <div class="stat"><div class="stat-head"><span>体积</span><span class="stat-icon" data-icon="database"></span></div><div class="stat-value" id="st-bytes">—</div><div class="stat-foot" id="st-bytes-foot"><span class="meter" id="st-meter"><i></i></span><span id="st-bytes-note">UTF-8 字节</span></div></div>
+        <div class="stat"><div class="stat-head"><span>颜色</span><span class="stat-icon" data-icon="droplet"></span></div><div class="stat-value" id="st-colours">—</div><div class="stat-foot" id="st-colours-foot">颜色标签只在变化处写</div></div>
+      </div>
+
+      <div class="workspace">
+        <div class="col col-list">
+          <section class="panel list-panel">
+            <div class="panel-head"><h2>图片 <span class="count-pill" id="list-count">0</span></h2><button class="text-link" id="btn-clear" hidden><i data-icon="trash"></i>清空</button></div>
+            <div class="list" id="list" hidden></div>
+            <div class="dropzone" id="dropzone"><i data-icon="image"></i><h3>把图片或文件夹拖到这里</h3><p>支持 PNG、JPG、BMP、WEBP、GIF<br>也可以点上面的「添加图片」</p></div>
+            <div class="list-foot" id="list-foot" hidden><button class="btn small-btn" id="btn-add2"><i data-icon="plus"></i><span>添加</span></button></div>
+          </section>
+        </div>
+
+        <div class="col col-main">
+          <section class="panel preview-panel">
+            <div class="panel-head">
+              <h2>预览 <span class="badge" id="check-badge" hidden></span></h2>
+              <span class="text-link" id="preview-name"></span>
+            </div>
+            <div class="segmented" id="tabs">
+              <button data-tab="art" class="active">效果</button>
+              <button data-tab="source">原图</button>
+              <button data-tab="screen" id="tab-screen" hidden>屏幕位置</button>
+              <button data-tab="code">富文本</button>
+              <div class="swatches" id="swatches" title="预览底色">
+                <button class="sw-checker" data-bg="checker" title="棋盘格（看透明）"></button>
+                <button class="sw-dark" data-bg="dark" title="深色"></button>
+                <button class="sw-light" data-bg="light" title="白色"></button>
+                <button class="sw-game" data-bg="game" title="游戏画面色调"></button>
+              </div>
+            </div>
+            <div class="stage" id="stage"></div>
+            <div class="preview-foot"><span id="foot-left">加入图片后，这里显示转换效果</span><span id="foot-right"></span></div>
+          </section>
+          <section class="quick-card">
+            <div class="quick-top"><div class="quick-heading"><i data-icon="zap"></i>输出</div><p id="quick-note">转好的富文本可以直接复制，或保存成文件。</p></div>
+            <div class="quick-actions">
+              <button class="quick-action" id="act-copy"><i data-icon="copy"></i><span>复制富文本</span><i class="end" data-icon="chevron-right"></i></button>
+              <button class="quick-action" id="act-save"><i data-icon="download"></i><span>保存这一张</span><i class="end" data-icon="chevron-right"></i></button>
+              <button class="quick-action" id="act-csharp"><i data-icon="code"></i><span>复制 C# 字符串</span><i class="end" data-icon="chevron-right"></i></button>
+            </div>
+            <div class="quick-bottom">
+              <span class="path" id="outdir-text"></span>
+              <span class="links"><label><span class="switch" id="sw-preview"></span>同时存预览图</label><button id="btn-outdir">更改目录</button><button id="btn-outdir-reset">恢复默认</button></span>
+            </div>
+          </section>
+        </div>
+
+        <div class="col col-set"><div class="settings" id="settings"></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="overlay-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="veil"><i data-icon="image"></i>松开鼠标，加入图片</div>
+<input type="file" id="file-input" accept=".png,.jpg,.jpeg,.bmp,.webp,.gif" multiple hidden>
+<script>window.APP_TOKEN = "%%TOKEN%%";</script>
+<script>/*__JS__*/</script>
+</body>
+</html>
